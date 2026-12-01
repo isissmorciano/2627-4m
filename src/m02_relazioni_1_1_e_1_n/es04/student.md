@@ -1,6 +1,6 @@
 # Design Esercizio 04: Principio di Delega
 
-## Diagramma di Sequenza (Delega Raccolta)
+## Diagramma di Sequenza fornito (Delega Raccolta)
 
 ```mermaid
 sequenceDiagram

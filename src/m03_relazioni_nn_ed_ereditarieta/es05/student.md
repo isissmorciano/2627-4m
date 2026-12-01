@@ -1,5 +1,7 @@
 # Design Esercizio 05: Polimorfismo Dinamico
 
+## Diagramma di sequenza fornito
+
 ```mermaid
 sequenceDiagram
     autonumber

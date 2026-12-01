@@ -57,12 +57,14 @@ Il corso è organizzato in 8 moduli:
 All'interno di ciascun modulo, ogni esercizio ha una cartella `esXX/` con una struttura standard:
 
 - `description.md`: Capitolato del committente, User Story, Criteri di Accettazione, istruzioni ed **Esempio di Esecuzione del `main()`**.
-- `student.md`: File di design in cui lo studente redige i diagrammi Mermaid (`erDiagram`, `classDiagram`, `sequenceDiagram`).
+- `student.md`: File di design in cui lo studente redige i diagrammi Mermaid richiesti (`erDiagram`, `classDiagram`, `sequenceDiagram`).
 - `student.py`: Scheletro Python da implementare con docstring, metodi e funzione `main()`.
 - `reference.md`: Soluzione modello del docente per i diagrammi Mermaid.
 - `reference.py`: Soluzione modello del docente per il codice Python.
 
 Nei progetti finali (`m07`), ogni cartella di progetto racchiude l'intera suite: `description.md`, `design_student.md`, `modello_student.py`, `gestore_student.py` e i rispettivi file `_reference`.
+
+Nei moduli `m02` e `m03` non è richiesta la realizzazione di diagrammi di sequenza; quelli eventualmente presenti sono forniti come esempi.
 
 Nel modulo `m04`, dedicato esclusivamente alla modellazione, ogni esercizio contiene `description.md`, `student.md` e `reference.md`; non sono richiesti codice, diagrammi di sequenza o test. Gli esercizi crescono da 3 a 10 entità/classi.
 
@@ -95,50 +97,55 @@ pip install pytest
 
 ## 🧪 Esecuzione dei Test di Collaudo
 
-I test verificano che l'implementazione dello studente soddisfi rigorosamente i Criteri di Accettazione formalizzati.
+Esegui i comandi dalla radice del repository. I test verificano che le implementazioni soddisfino i Criteri di Accettazione formalizzati.
+L'uso di `python -m pytest` rende importabile il pacchetto `src`; quando si eseguono più moduli insieme, `--import-mode=importlib` evita collisioni tra file di test con lo stesso nome.
 
 ### Test dello Studente (Cartelle `tests/test_mXX_*`)
 
 * **Eseguire tutti i test di un intero modulo:**
   ```bash
-  pytest tests/test_m01_entita
-  pytest tests/test_m02_relazioni
-  pytest tests/test_m03_espansione
-  pytest tests/test_m05_persistenza
-  pytest tests/test_m07_progetti
+  python -m pytest tests/test_m01_entita
+  python -m pytest tests/test_m02_relazioni
+  python -m pytest tests/test_m03_espansione
+  python -m pytest tests/test_m05_persistenza
+  python -m pytest tests/test_m07_progetti
   ```
 
 * **Eseguire i test di un singolo esercizio:**
   ```bash
-  pytest tests/test_m01_entita/test_es01.py
-  pytest tests/test_m02_relazioni/test_es04.py
-  pytest tests/test_m07_progetti/test_p01.py
+  python -m pytest tests/test_m01_entita/test_es01.py
+  python -m pytest tests/test_m02_relazioni/test_es04.py
+  python -m pytest tests/test_m07_progetti/test_p01.py
   ```
 
 * **Eseguire tutti i test dello studente dell'intero anno:**
   ```bash
-  pytest tests/test_m01_entita tests/test_m02_relazioni tests/test_m03_espansione tests/test_m05_persistenza tests/test_m07_progetti
+  python -m pytest --import-mode=importlib tests/test_m01_entita tests/test_m02_relazioni tests/test_m03_espansione tests/test_m05_persistenza tests/test_m07_progetti
   ```
+
+Le implementazioni studente contengono parti da completare: i relativi test possono quindi fallire fino al completamento degli esercizi.
 
 ---
 
 ### Test delle Soluzioni Docente (Cartelle `*_reference`)
 
-I test reference verificano le soluzioni complete del docente (`esXX_reference.py`):
+I test reference verificano le soluzioni complete del docente (`reference.py` e, nei progetti, i file `*_reference.py`):
 
 * **Eseguire i test reference di un modulo:**
   ```bash
-  pytest tests/test_m01_entita_reference
-  pytest tests/test_m02_relazioni_reference
-  pytest tests/test_m03_espansione_reference
-  pytest tests/test_m05_persistenza_reference
-  pytest tests/test_m07_progetti_reference
+  python -m pytest tests/test_m01_entita_reference
+  python -m pytest tests/test_m02_relazioni_reference
+  python -m pytest tests/test_m03_espansione_reference
+  python -m pytest tests/test_m05_persistenza_reference
+  python -m pytest tests/test_m07_progetti_reference
   ```
 
 * **Eseguire tutti i test reference dell'anno:**
   ```bash
-  pytest --import-mode=importlib tests/test_m01_entita_reference tests/test_m02_relazioni_reference tests/test_m03_espansione_reference tests/test_m05_persistenza_reference tests/test_m07_progetti_reference
+  python -m pytest --import-mode=importlib tests/test_m01_entita_reference tests/test_m02_relazioni_reference tests/test_m03_espansione_reference tests/test_m05_persistenza_reference tests/test_m07_progetti_reference
   ```
+
+Nella verifica del 1° dicembre 2026, tutti i 111 test reference sono passati.
 
 
 ---

@@ -1,7 +1,7 @@
-# Esercizio 01: Relazione 1-a-1 — Foreign Key UNIQUE, Sequenza e Link Reciproco
+# Esercizio 01: Relazione 1-a-1 — Foreign Key UNIQUE e Link Reciproco
 
 > **Prerequisiti teorici**: Modulo 02 (Cap. 02 - L'Associazione 1-a-1: Dall'ER alla Sequenza al Codice)  
-> **Obiettivo**: Modellare e implementare una relazione Uno-a-Uno (1:1) gestendo la Foreign Key con vincolo UNIQUE nel modello ER, tracciando il Diagramma di Sequenza per ricavare i metodi operativi e collegando reciprocamente le due istanze in Python.
+> **Obiettivo**: Modellare e implementare una relazione Uno-a-Uno (1:1) gestendo la Foreign Key con vincolo UNIQUE nel modello ER e collegando reciprocamente le due istanze in Python.
 
 ---
 
@@ -25,10 +25,9 @@ Nel nostro videogioco RPG, ogni eroe deve poter equipaggiare uno zaino/inventari
 
 ## 2. Consegna dell'Esercizio
 
-### Parte 1 — Modellazione Statica e Dinamica (`student.md`)
+### Parte 1 — Modellazione Statica (`student.md`)
 1. **Modello ER:** Definisci la tabella `PERSONAGGIO` e la tabella `INVENTARIO`, posizionando la Foreign Key `personaggio_id FK` nella tabella `INVENTARIO` con vincolo `UNIQUE` (relazione `||--||`).
-2. **Diagramma di Sequenza:** Traccia l'interazione tra `Giocatore`, `Eroe: Personaggio` e `Zaino: Inventario` quando viene chiamato `assegna_inventario(zaino)`.
-3. **Class Diagram UML:** Definisci le due classi con la relazione 1:1 e i metodi ricavati dalle frecce di sequenza (`assegna_inventario`, `imposta_proprietario`).
+2. **Class Diagram UML:** Definisci le due classi con la relazione 1:1 e i metodi `assegna_inventario` e `imposta_proprietario`.
 
 ### Parte 2 — Implementazione in Python (`student.py`)
 1. Implementa le `@dataclass Inventario` e `Personaggio`.

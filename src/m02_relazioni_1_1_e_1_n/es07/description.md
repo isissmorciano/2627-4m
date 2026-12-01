@@ -1,7 +1,7 @@
 # Esercizio 07: Pipeline End-to-End da Requisito Grezzo — `Hotel` e `Stanze`
 
 > **Prerequisiti teorici**: Modulo 02 (Tutti i capitoli)  
-> **Obiettivo**: Eseguire l'intera pipeline di ingegneria del software da un testo informale su una relazione 1:N: Requisiti $\to$ US/CA $\to$ ER/UML $\to$ Sequenza $\to$ Dataclass $\to$ Pytest.
+> **Obiettivo**: Eseguire la pipeline di ingegneria del software da un testo informale su una relazione 1:N: Requisiti $\to$ US/CA $\to$ ER/UML $\to$ Dataclass $\to$ Pytest.
 
 ---
 
@@ -16,8 +16,7 @@
 Apri `student.md` ed `student.py` e percorri la catena senza scaffolding:
 1. Formalizza la User Story e i Criteri di Accettazione.
 2. Disegna il modello ER (posizionando la FK sul lato Molti) e il Class Diagram UML.
-3. Traccia il Diagramma di Sequenza della prenotazione con ricerca della stanza libera.
-4. Implementa il codice Python con `@dataclass` e la funzione `main()`.
+3. Implementa il codice Python con `@dataclass` e la funzione `main()`.
 
 ---
 

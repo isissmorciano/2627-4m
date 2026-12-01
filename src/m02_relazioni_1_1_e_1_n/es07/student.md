@@ -22,16 +22,7 @@ erDiagram
 
 ---
 
-## 3. Diagramma di Sequenza
-
-```mermaid
-sequenceDiagram
-    %% Traccia la sequenza: Receptionist -> Hotel -> Stanza (assegnazione)
-```
-
----
-
-## 4. Class Diagram UML (RAM)
+## 3. Class Diagram UML (RAM)
 
 ```mermaid
 classDiagram
